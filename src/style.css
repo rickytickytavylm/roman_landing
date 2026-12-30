@@ -42,3 +42,12 @@ footer .arrow{width:15px;height:15px}
   .hero-bottom{grid-template-columns:1fr}
   .hero-bottom>div{min-height:0}
 }
+.cert-btn{border:0;margin-top:25px}
+.cert-overlay{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.cert-modal{position:relative;background:#fff;border-radius:24px;max-width:660px;width:100%;max-height:92vh;overflow:auto;padding:30px}
+.cert-modal img{width:100%;display:block;border-radius:16px}
+.cert-text{padding-top:22px}
+.cert-text strong{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.cert-text p{font-size:14px;line-height:1.6;color:#55584f;margin-top:12px}
+.cert-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:#101210;color:#c6ff00;font-size:24px;line-height:1;display:grid;place-items:center}
+@media(max-width:700px){.cert-modal{padding:20px;border-radius:18px}.cert-text strong{font-size:17px}}

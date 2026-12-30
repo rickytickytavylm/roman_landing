@@ -2,3 +2,43 @@
 
 @font-face{font-family:Manrope;src:url(/manrope-semibold.ttf) format("truetype");font-weight:500 700;font-display:swap}@font-face{font-family:Manrope;src:url(/manrope-extrabold.ttf) format("truetype");font-weight:800 900;font-display:swap}
 @media(max-width:700px){.hero-actions{gap:7px}.hero-actions .button{font-size:11px;gap:8px;padding-left:13px}.hero-actions .glass{padding-inline:13px}.stat p{font-size:11px}.tile p{font-size:14px}.goal-slide p{font-size:12px}.hero-bottom{grid-template-columns:1fr 1fr}.goal-slide{padding:16px!important}}
+
+/* Keep vector icons independent of the platform font and native iOS button insets. */
+.arrow { display:block; flex:none; width:19px; height:19px; pointer-events:none }
+.button-circle,.circle,.format-grid a span,.mini-line a,.text-link span {
+  display:inline-flex; align-items:center; justify-content:center; flex:none; line-height:0;
+}
+.button-circle .arrow,.circle .arrow {width:16px;height:16px}
+.text-link span {width:24px;height:24px}
+.mini-line a .arrow {width:22px;height:22px}
+footer>a:not(.brand){display:inline-flex;align-items:center;gap:6px}
+footer .arrow{width:15px;height:15px}
+.slide-controls{display:flex;align-items:center;gap:4px;flex:none}
+.slide-controls button{
+  -webkit-appearance:none; appearance:none; padding:0; margin:0; border:none;
+  width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;
+  line-height:0;background:rgba(255,255,255,.15);color:white;position:relative;
+}
+.slide-controls button::before{content:'';position:absolute;inset:-4px -2px}
+.slide-controls .arrow{width:18px;height:18px}
+.slide-controls button:active{background:rgba(255,255,255,.32)}
+@media(max-width:700px){
+  .slide-top{gap:4px;flex-wrap:wrap}
+  .slide-top>span{letter-spacing:.6px;white-space:nowrap}
+  .slide-controls{margin-left:auto;gap:6px}
+  .slide-controls button{width:30px;height:30px;flex-basis:30px}
+  .slide-controls button::before{inset:-7px -3px}
+  .slide-controls .arrow{width:16px;height:16px}
+  .hero-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .goal-slide h3{font-size:clamp(17px,4.9vw,22px);overflow-wrap:anywhere}
+  .hero-invite{min-height:126px}
+}
+@media(max-width:380px){
+  .hero-bottom .goal-slide{padding:14px 10px!important}
+  .slide-top>span{font-size:8px;letter-spacing:0}
+  .hero-bottom .stat{padding:14px}
+}
+@media(max-width:350px){
+  .hero-bottom{grid-template-columns:1fr}
+  .hero-bottom>div{min-height:0}
+}
